@@ -1,0 +1,1233 @@
+/* ============================================================
+    RESET / VARIÁVEIS GLOBAIS
+   ============================================================ */
+
+/* Reset geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-text);
+}
+
+/* Variáveis globais */
+:root{
+    --color-alternative: #c0b4b4c9;
+    --color-black: #161616;
+    --font-text: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    --font-accent: 'DM Mono','Courier New', Courier, monospace;
+    
+
+    --hover-card-height: 300px;
+    --hover-card-width: 500px;
+}
+
+/* Corpo principal */
+body {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+}
+
+/* Reset links mobile - aplica em qualquer viewport */
+a,
+a:visited,
+a:active,
+a:focus {
+    color: var(--color-black) !important;
+    text-decoration: none !important;
+}
+
+/* ------------------------------------------------------------
+    LAYOUT GERAL
+   ------------------------------------------------------------ */
+
+main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: space-between;
+}
+
+/* ============================================================
+    HEADER & TOP WRAPPER
+   ============================================================ */
+
+/* Header z-index com 2 dígitos */
+header {
+    /* border: 2px solid grey; */
+    display: flex;
+    position: fixed;
+    flex-direction: column;
+    flex-wrap: wrap;
+    width: 100%;
+    height: 15%;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+/* Top wrapper (sobre o header, com gradiente) */
+.top-wrapper {
+    position: fixed;
+    width: 100%;
+    height: 15%;
+    z-index: 99;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.849),
+        rgba(255, 255, 255, 0)
+    );
+}
+
+/* quando header está dentro de .top-wrapper */
+.top-wrapper header {
+    background: none;
+}
+
+/* ============================================================
+    LOGO E IDENTIDADE
+   ============================================================ */
+
+.logo {
+    color: black;
+    font-size: 15px;
+    position: absolute;
+    align-self: flex-start;
+    background-color: transparent;
+    padding: 10px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.logo h1 {
+    z-index: 100;
+    font-family: var(--font-accent);
+    font-weight: bold;
+    color: var(--color-black);
+}
+
+/* ============================================================
+    ABOUT ME
+   ============================================================ */
+.about-page {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+}
+
+.about-page > * {
+    position: relative;
+}
+
+.about-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ffffff96;
+    
+}
+/* 
+.about-img{
+    width: 500px;
+    height: 500px;
+    object-fit: cover;
+    align-self: center;
+} */
+
+.about-content {
+    /* border: 2px solid red; */
+    font-family: "Inter", sans-serif;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    padding-top: 10%;
+    max-width: 800px;
+    color: #222;
+    line-height: 1.6;
+    align-items: center;
+}
+
+.about-content .description {
+    /* border: 2px solid blue; */
+    max-width: 90%;
+    text-align: justify;
+    font-size: 1.1rem;
+    margin-bottom: 60px;
+}
+
+/* Seções do currículo */
+.about-content .curriculum {
+    /* border: 2px solid rgb(253, 109, 133); */
+    max-width: 90%;
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    gap: 2rem;
+    margin-bottom: 2.5rem;}
+
+/* Coluna da esquerda */
+.curriculum-left {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Coluna da direita */
+.curriculum-right {
+    /* border: 2px solid red; */
+    padding-left: 12%;
+    align-self: flex-start;
+    justify-self: end;
+}
+
+/* Títulos principais das seções (exposições coletivas, residências...) */
+.about-content h3 {
+    font-family: var(--font-accent);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    padding-left: 0.6rem;
+}
+
+/* Anos dentro das exposições */
+.about-content h4 {
+    font-family: var(--font-accent);
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 1rem 0 0.5rem;
+    color: #000000;
+}
+
+/* Lista dos itens */
+.about-content ul {
+    list-style: none;            /* remove o disc */
+    padding-left: 0;
+    margin-bottom: 1rem;
+}
+
+.about-content li {
+    position: relative;
+    padding-left: 1rem;          /* espaço pro "-" */
+    margin-bottom: 0.3rem;
+    font-size: 0.98rem;
+}
+
+.about-content li::before {
+    content: "–";                /* marcador */
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    color: #555;
+}
+
+/* Blocos por ano */
+.year-block {
+    margin-bottom: 1.5rem;
+}
+
+/* Mensagens vazias */
+.about-content p {
+    margin-bottom: 1rem;
+}
+
+/* ============================================================
+    Contact
+   ============================================================ */
+.contact-page {
+    background-image:url("../assets/images/Projetos_Pessoais/insta.jpg") ;
+    min-height: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+}
+
+.contact-page > * {
+    position: relative;
+}
+
+.contact-content{
+    /* border: 2px solid blue; */
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    
+    font-family: "Inter", sans-serif;
+    margin: 0 auto;
+    padding:120px 2rem 1.5rem;
+    max-width: 600px;
+    color: #222;
+    line-height: 1.6;
+}
+
+
+.contact-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ffffff4b;
+    
+}
+
+.contact-logos {
+    display:flex;
+    /* border: 2px solid red; */
+    justify-content: center;
+    gap: 30px;
+}
+
+.contact-content p {
+    font-weight: 700;
+    
+}
+
+
+/* ============================================================
+    TRANSLATE (BOTÕES DE IDIOMA)
+   ============================================================ */
+
+.translate {
+    display: flex;
+    align-self: flex-end;
+    position: fixed;
+    top: 1.2%;
+    gap: 3px;
+    z-index: 100;
+    font-weight: bold;
+    margin-right: 30px;
+}
+
+.translate .separador {
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+.translate button {
+    width: auto;
+    border: none;
+    padding: 2px 6px;
+    margin: 0;
+    background-color: transparent;
+    transition: color 0.5s ease;
+}
+
+.translate button:hover {
+    color: rgba(0, 0, 0, 0.616);
+    cursor: pointer;
+}
+
+/* ============================================================
+    NAVBAR / PROJECTS NAVBAR
+   ============================================================ */
+.nav-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.dropdown-title {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+}
+
+.dropdown-menu {
+    background: rgba(255, 255, 255, 0.596);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: max-content;       /* 🔑 largura = conteúdo */
+    min-width: 190px;         /* remove o travamento */
+    white-space: nowrap;      /* evita quebra */
+
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 0 0 15px 15px;
+    z-index: 100;
+}
+
+.dropdown-menu a {
+    padding: 8px 16px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+    transform: translateX(6px);
+}
+
+.projects-navbar {
+    font-family: var(--font-text);
+    background: none;
+    font-size: 40px;
+    margin-top: 4%;
+    width: 200px;
+    padding: 10px;
+    position: fixed;
+    overflow-y: auto;
+}
+
+/* lista interna */
+.projects-navbar ul {
+    list-style: none;
+    max-width: 150px;
+}
+
+/* link de projeto */
+.project-link {
+    display: block;
+    width: 100%;
+    padding: 10px 10px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.project-link:hover {
+    background: #e3e3e36b;
+    border-radius: 15px;
+}
+
+.project-link.active {
+    font-weight: 500;
+}
+
+/* Nav desktop principal */
+.nav-desktop {
+    /* border: 2px solid red; */
+    display: flex;
+    width: 90.5%;
+    list-style: none;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding: 10px;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.nav-desktop a {
+    color: var(--color-black);
+    text-decoration: none;
+}
+
+.nav-desktop a.active {
+    color: rgb(151, 0, 0);
+}
+
+/* ============================================================
+    HOME MENU / BOTÕES PRINCIPAIS
+   ============================================================ */
+
+.home-menu {
+    flex: 1;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: black;
+    padding: 0;
+    gap: 20px;
+}
+
+.home-menu-content {
+    padding-top: 150px;
+    padding-bottom: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* botão mobile menu (invisível por padrão) */
+.mobile-menu-btn {
+    display: none;
+    margin-top: 5%;
+    font-size: 2rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--color-black);
+}
+
+/* container de botões */
+.button-container {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 20px;
+}
+
+.button-container button {
+    width: 330px;
+    font-weight: bold;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 20px;
+    transition: color 0.3s ease;
+    padding: 6px;
+    border-radius: 15px;
+}
+
+.button-container button:hover {
+    color: rgba(0, 0, 0, 0.74);
+}
+
+/* separador / destaque */
+.separador {
+    color: rgb(0, 0, 0);
+    font-weight: 350;
+    margin-bottom: 15px;
+    background: transparent;
+    font-size: 45px;
+}
+
+/* Identificadores visual/performing com fonte mono */
+.visual-arts,
+.performing-arts {
+    font-family: var(--font-accent);
+    width: 200px;
+    padding: 26px 0;
+}
+
+.visual-arts {
+    text-align: right;
+}
+
+.performing-arts {
+    text-align: left;
+    color: var(--color-black);
+}
+
+/* ============================================================
+    FOOTER
+   ============================================================ */
+
+footer {
+    /* border: 2px solid red; */
+    background: none;
+    display: flex;
+    min-height: 100px;
+    display: flex;
+    align-items: start;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.copyright {
+    /* background-color: green; */
+    display: flex;
+    padding-top: 3%;
+    padding-left: 10%;
+    }
+
+.copyright h1 {
+    font-size: 12px;
+    font-weight: 100;
+    color: #555;
+}
+
+.footer-social {
+    /* background-color: pink; */
+    display: flex;    
+    gap: 20px;
+    padding-top: 50px;
+    padding-right: 10%;
+}
+
+.instagram {
+    display: flex;
+    align-items: center;
+}
+
+.instagram svg {
+    transform: scale(0.80);
+    width:30px;
+    height: 30px;
+}
+
+.facebook {
+    display: flex;
+    align-items: center;
+}
+
+.facebook svg {
+    transform: scale(0.80);
+    width:30px;
+    height: 30px;
+}
+
+
+/* ============================================================
+    HOVER CARDS / GRID
+   ============================================================ */
+
+.hoverCard-page-containers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 10%;
+    padding: 0 10%;
+    gap: 2.5em 4em;
+}
+
+/* Hover Card geral */
+.hover-card {
+    display: flex;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 13/9;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    z-index: 1;
+}
+
+.hover-card:hover {
+    transform: scale(1.06);
+}
+
+/* container de imagem */
+.hover-card-img-container {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* imagens no card */
+.hover-card-img-container img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    opacity: 0;
+    z-index: 2;
+    display: block;
+}
+
+.hover-card-img-container img.active {
+    opacity: 1;
+    z-index: 3;
+}
+
+/* overlay / texto do hover card */
+.hover-card .overlay {
+    opacity: 0;
+    z-index: 12;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    font-family: var(--font-accent);
+    background: rgba(233, 233, 233, 0.6);
+    color: black;
+    font-size: 1.5rem;
+    transition: opacity 0.5s ease-in-out;
+    font-weight: bold;
+}
+
+.hover-card:hover .overlay {
+    opacity: 0.8;
+}
+
+/* utilitário de coluna flex */
+.flex-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================================
+    PROJECT PAGE / CONTEÚDO
+   ============================================================ */
+
+.project-page-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 60px;
+    align-items: center;
+}
+
+/* main específico para conteúdo do projeto */
+main.project-content {
+    display: flex;
+    margin-top: 3.5%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 900px;
+    flex-direction: column;
+    animation: fadeIn 0.5s ease;
+}
+
+main.project-content h1 {
+    font-family: var(--font-accent);
+    align-self: flex-start;
+    font-size: 1rem;
+    color: var(--color-black);
+    letter-spacing: -1px;
+    z-index: 100;
+}
+
+main.project-content p {
+    max-width: 70%;
+    text-align:justify ;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #333;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 25px;
+}
+
+/* vídeo do projeto */
+.project-video {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 3%;
+    width: 70%;
+    height: 70%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.project-video iframe {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    /* border: 2px solid green; mantido no original, mas transformado em comentário
+       se quiser reativar, descomente a linha acima */
+}
+
+/* ============================================================
+    VIDEO FULLSCREEN / TOUCH OVERLAY
+   ============================================================ */
+
+.video-fullscreen-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    animation: fadeIn 0.3s ease;
+}
+
+.video-close-btn {
+    position: fixed;
+    top: 25px;
+    right: 35px;
+    font-size: 3.5rem;
+    color: white;
+    cursor: pointer;
+    z-index: 3100;
+    user-select: none;
+    transition: opacity 0.2s;
+}
+
+.video-close-btn:hover {
+    opacity: 0.7;
+}
+
+.video-fullscreen-frame {
+    width: 90%;
+    height: 80%;
+    max-width: 1200px;
+    border: none;
+    border-radius: 12px;
+    background: black;
+    animation: pop 0.8s ease;
+}
+
+.video-touch-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 30; /* acima do iframe */
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    background: transparent;
+}
+
+/* ============================================================
+    CAROUSEL (GALLERY / FULLSCREEN)
+   ============================================================ */
+
+.carousel {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    margin: 40px auto;
+}
+
+.carousel-window {
+    width: 100%;
+    height: 480px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* hitboxes laterais para navegação */
+.carousel-hitbox {
+    border: none;
+    position: absolute;
+    top: 0;
+    width: 30%;
+    height: 100%;
+    background: transparent;
+    cursor: pointer;
+    z-index: 20;
+}
+
+.carousel-hitbox.left {
+    align-self: flex-end;
+}
+
+.carousel-hitbox.right {
+    align-self: flex-start;
+}
+
+/* imagens do carousel */
+.carousel-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-image.active {
+    opacity: 1;
+}
+
+/* dots do carousel */
+.carousel-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: #bbb;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.dot.active {
+    background: black;
+}
+
+/* FULLSCREEN CAROUSEL */
+.fullscreen-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeIn 0.3s ease;
+}
+
+.fullscreen-images {
+    position: relative;
+    width: 90%;
+    height: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fullscreen-image {
+    position: absolute;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    border-radius: 10px;
+}
+
+.fullscreen-image.active {
+    opacity: 1;
+}
+
+/* controle de fechamento / navegação fullscreen */
+.close-btn {
+    position: fixed;
+    top: 25px;
+    right: 35px;
+    font-size: 3rem;
+    color: white;
+    cursor: pointer;
+    z-index: 2100;
+    user-select: none;
+    transition: opacity 0.2s;
+}
+
+.close-btn:hover {
+    opacity: 0.7;
+}
+
+.fs-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 4rem;
+    background: transparent;
+    color: white;
+    border: none;
+    cursor: button;
+    padding: 10px;
+    z-index: 2100;
+    user-select: none;
+    transition: opacity 0.2s;
+}
+
+.fs-btn:hover {
+    opacity: 0.6;
+}
+
+.fs-btn.left {
+    left: 40px;
+}
+
+.fs-btn.right {
+    right: 40px;
+}
+
+/* botão de voltar ao topo */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 12px 14px;
+    border-radius: 50%;
+    border: none;
+    color: #000000;
+    cursor: pointer;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.scroll-top-btn.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ============================================================
+    RESPONSIVIDADE
+   ============================================================ */
+
+/* --------- MOBILE GERAL – até 768px -------------------*/
+@media (max-width: 768px) {
+
+    /* Header ajustes */
+    header {
+        padding: 10px 20px;
+        height: 20%;
+    }
+
+    .logo {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    .logo h1 {
+        font-size: 18px;
+    }
+
+    .translate {
+        margin-right: 0;
+    }
+
+    /* Home Menu mobile */
+    .home-menu {
+        padding-top: 100px;
+        padding-bottom: 100px;
+        min-height: 100vh;
+        gap: 15px;
+    }
+
+    .home-menu-content {
+        padding-top: 100px;
+        padding-bottom: 100px;
+    }
+
+    .button-container button {
+        width: 250px;
+        font-size: 20px;
+        padding: 8px;
+    }
+
+    .separador {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+
+    /* Projects navbar transformada em top strip */
+    .projects-navbar {
+        top: 12%;
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.849),
+            rgba(255, 255, 255, 0.493)
+        );
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        z-index: 100;
+    }
+
+    .projects-navbar ul {
+        display: flex;
+        gap: 18px;
+    }
+
+    .project-link {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    /* topo wrapper mobile */
+    .top-wrapper {
+        background-color: #fff;
+        z-index: 500;
+    }
+
+    /* nav-desktop vira dropdown mobile */
+    .nav-desktop {
+        display: none;
+        font-size: 14px;
+        flex-direction: column;
+        gap: 20px;
+        position: absolute;
+        top: 60px;
+        margin-top: 10px;
+        right: 20px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .nav-desktop.open {
+        display: flex;
+        z-index: 2500;
+    }
+
+    .nav-desktop.open ~ .mobile-menu-btn {
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+    }
+
+    .visual-arts,
+    .performing-arts {
+        width: auto;
+        padding: 15px 0;
+        text-align: center;
+        font-size: 18px;
+    }
+
+    .scroll-top-btn {
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        padding: 6px 7px;
+        border-radius: 50%;
+        z-index: 9999;
+    }
+
+    /* hovercard mobile: 1 coluna, remove hover transform */
+    .hoverCard-page-containers {
+        grid-template-columns: 1fr;
+        padding: 0 5%;
+        gap: 1.5em;
+        margin-top: 30%;
+    }
+
+    .hover-card {
+        width: 100%;
+        aspect-ratio: 16/9;
+    }
+
+    .hover-card .overlay {
+        color: #000000bd;
+        opacity: 0;
+        background: rgba(233, 233, 233, 0.541);
+        z-index: 10;
+        pointer-events: none;
+        transition: opacity 0.3s;
+    }
+
+    .hover-card .overlay.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .hover-card:hover {
+        transform: none;
+    }
+
+    /* Project page mobile */
+    main.project-content {
+        width: 90%;
+        margin-top: 110px;
+        padding: 10px;
+    }
+
+    main.project-content h1 {
+        font-size: 2.2rem;
+        margin-left: 0;
+        text-align: center;
+    }
+
+    main.project-content p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    /* Carousel mobile adjustments */
+    .carousel-hitbox {
+        display: none;
+    }
+
+    .gallery {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .carousel-window {
+        height: 55vw;
+        max-height: 360px;
+    }
+
+    .fullscreen-image {
+        max-width: 95%;
+        max-height: 70%;
+    }
+
+    .fs-btn {
+        font-size: 3rem;
+    }
+
+    .close-btn {
+        font-size: 2.5rem;
+    }
+
+    /* Video mobile */
+    .project-video iframe {
+        height: 350px;
+    }
+}
+
+/* ----------– até 480px ------------------*/
+@media (max-width: 480px) {
+
+    /* Home Menu menor */
+    .home-menu {
+        padding-top: 100px;
+        padding-bottom: 100px;
+        min-height: 100vh;
+    }
+
+    .button-container button {
+        width: 180px;
+        font-size: 16px;
+    }
+
+    .separador {
+        font-size: 36px;
+    }
+
+    /* hover cards mais compactos */
+    .hover-card {
+        height: 170px;
+    }
+
+    .overlay {
+        font-size: 1rem;
+    }
+
+    /* Carousel reduzido */
+    .carousel-window {
+        height: 220px;
+    }
+
+    .fs-btn {
+        font-size: 2rem;
+    }
+
+    .close-btn {
+        font-size: 2rem;
+        right: 20px;
+    }
+
+    /* Vídeo */
+    .project-video iframe {
+        height: 350px;
+    }
+}
+
+/* ============================================================
+    UTILITÁRIOS ESPECIAIS (manter alterações específicas)
+   ============================================================ */
+
+/* preservar comportamento de links dentro de .button-container */
+.button-container a button {
+    color: var(--color-black) !important;
+}
+
+/* fim do arquivo */
